@@ -1,0 +1,6 @@
+Spark-X2.6-4B upstream model and custom code: Copyright 2026 XHToken (Apache License 2.0).
+Rank-128 rsLoRA adapter weights, merged GGUF exports, loader, verifier, and gateway serving runtime: Copyright 2026 Samarjeet Singh Tomar (Apache License 2.0).
+Hindsight prompt templates and schema contracts: Copyright (c) 2025 Vectorize AI, Inc. (MIT License; see LICENSE.hindsight).
+adapter_model.safetensors contains standalone LoRA adapter weights bound to XHToken/Spark-X2.6-4B@64ca8f2a295b8ceb2757b9d4749a6558c4759e5b; the four Spark-X2.6-4B-Hindsight-1.1-*.gguf files contain merged/quantized weights derived from that Apache-2.0 upstream base and this Apache-2.0 adapter.
+The portable loader and server substitute PyTorch SDPA attention math while preserving publisher masks and headwise gates.
+License texts and attributions are preserved; no upstream endorsement is implied.
