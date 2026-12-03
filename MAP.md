@@ -1,68 +1,67 @@
-# yut — Simple Map
+# yut — Simple Map (ASD / ADHD friendly)
 
-This repo is a stash of chat templates, system prompts, configs, datasets and code for local AI models (especially Spark, Qwen, LFM, Davidau / Sharp-Spark style).
+This repo is a stash of chat templates, system prompts, configs, datasets and code for local AI models (Spark, Qwen, LFM, Davidau / Sharp-Spark style).
 
-**How to use this map**  
-Look at the folder name. That is the category. Open only what you need.
-
----
-
-## Top folders (start here)
-
-| Folder | What is inside | When to open |
-|--------|----------------|--------------|
-| `templates/` | All `.jinja` chat templates | You want a chat format for a model |
-| `templates/archive/` | Older / model-family versions | Looking for specific model (qwen, spark, glm, etc) |
-| `templates/skinny/` | Smaller / simplified templates | Need a short one |
-| `datasets/` | Training data (personas, identities, modes) | Building or fine-tuning data |
-| `docs/` | Notes, handoffs, specs, drift notes | Understanding history or rules |
-| `sources/` | Upstream copies from Hugging Face etc | Checking original files |
-| `model/` | Model-specific config & code (spark, qwen) | Loading or training that model |
-| `scripts/` | Helper Python scripts | Running checks or builds |
+**How to use**  
+Open the folder that matches what you need. One folder at a time. No need to look everywhere.
 
 ---
 
-## By model family
+## Top folders
 
-### Spark / Sharp-Spark
-- Templates: `templates/archive/spark/`
-- Code & configs: root has many `spark_*.py`, `configuration_spark.py`, `modeling_spark.py`, `adapter_config*.json`
-- Serving: `spark_prod_server.py`, `SERVING.md`, `SECURITY.md`
+| Folder | What is inside | Open when |
+|--------|----------------|-----------|
+| `templates/` | All chat templates (.jinja) | You need a chat format |
+| `templates/archive/` | By model family (qwen, spark, glm, mistral, gemma, deepseek, misc) | Looking for a specific model version |
+| `templates/active/` | Currently used / working templates | The ones you are actively using |
+| `templates/skinny/` | Short / simplified templates | Need something light |
+| `datasets/` | Personas, identities, modes, training data | Fine-tuning or persona work |
+| `docs/` | Notes, handoffs, specs, drift | Understanding history |
+| `sources/` | Upstream / HF copies | Checking originals |
+| `model/` | Model-specific code & configs (spark, qwen3_5) | Loading / training that model |
+| `scripts/` | Helper scripts | Running checks |
+
+---
+
+## By model
+
+### Spark / Sharp-Spark / Hindsight
+- Templates: `templates/archive/spark/` + some in `templates/active/`
+- Code: `model/spark/` + many `spark_*.py` still in root (serving/training)
+- Serving docs: `SERVING.md`, `SECURITY.md`
 - Results: `CHAINED_WORKFLOW_RESULTS.json`, `V14_VS_1_1_COMPARISON.json`
 
 ### Qwen family
 - Templates: `templates/archive/qwen/`
-- Configs: `configuration_qwen_dense_v17.py`, some `config-*.json`
+- Configs: `model/qwen3_5/` + `configuration_qwen_dense_v17.py`
 
 ### LFM / LFM3
-- Code: `configuration_lfm3*.py`, `modeling_lfm3*.py`, `lfm3_conv.py`
+- Code: `configuration_lfm3*.py`, `modeling_lfm3*.py`, `lfm3_conv.py` (root for now)
 
-### Davidau / Turbo-Brilliance / Hellfire / Protium
-- Templates in root and `sources/hf/` and `templates/archive/`
-- Examples: `Hellfire-agi.jinja`, `davidau-turbo-brilliance-*.jinja`, `protium-*.jinja`
+### Davidau / Hellfire / Protium / Turbo
+- Templates: mostly in `templates/archive/` and `sources/hf/`
+- Big one still in root: `Hellfire-agi.jinja` (will move next)
 
-### System instructions (DAU style)
-- Kept in `sources/hf/more/` (root copies removed as exact duplicates)
-
----
-
-## Root clutter cleaned
-
-Exact byte-for-byte duplicates that already lived in organised folders were removed from root.
-
-Remaining root files are mostly:
-- Active Spark serving / training code
-- Current configs
-- Big unique templates still being used
-- License / notice files
+### System instructions (DAU)
+- `sources/hf/more/`
 
 ---
 
-## Quick start for most people
+## What was cleaned
 
-1. Want a **chat template**? → `templates/archive/` then pick model folder.
-2. Want **persona / identity data**? → `datasets/`
-3. Want to **run the Hindsight Spark stuff**? → read `SERVING.md` and the original long README.
-4. Confused? Open `docs/` first.
+- Exact byte-for-byte duplicates removed from root.
+- Some active templates moved into `templates/active/`.
+- MAP added so you always know where to look.
 
-Keep it simple. One folder at a time.
+Root still has the main Spark serving / training scripts and a few large unique templates. Further moves continue on this branch.
+
+---
+
+## Quick start
+
+1. Chat template → `templates/archive/` or `templates/active/`
+2. Persona / data → `datasets/`
+3. Run Hindsight Spark → `SERVING.md` + long `README.md`
+4. Lost? → this MAP.md
+
+One folder. One purpose. Done.
