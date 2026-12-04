@@ -1,0 +1,9 @@
+{
+  "vision_encoder": "google/siglip-base-patch16-224",
+  "audio_encoder": "openai/whisper-tiny",
+  "vision_tokens_per_image": 49,
+  "audio_token_rate_hz": 25,
+  "projector_type": "GeGLU_PixelShuffle2x2_AudioStride2",
+  "llm_hidden_size": 2560,
+  "swa_window_size": 512
+}
