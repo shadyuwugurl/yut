@@ -1,79 +1,128 @@
-# yut — Simple Map (ASD / ADHD friendly)
+# Repo Map — Start Here
 
-This repo is a stash of chat templates, system prompts, configs, datasets and code for local AI models (Spark, Qwen, LFM, Davidau / Sharp-Spark style).
+**Need something fast?** Use this table first. Every folder is grouped by **model** or **file type**, and every config/template uses `(model)_(variant)_(what_it_is).(ext)`.
 
-**How to use**  
-Open the folder that matches what you need. One folder at a time. No need to look everywhere.
-
----
-
-## Top folders
-
-| Folder | What is inside | Open when |
-|--------|----------------|-----------|
-| `templates/` | All chat templates (.jinja) | You need a chat format |
-| `templates/archive/` | By model family (qwen, spark, glm, mistral, gemma, deepseek, misc) | Looking for a specific model version |
-| `templates/active/` | Currently used / working templates | The ones you are actively using |
-| `templates/skinny/` | Short / simplified templates | Need something light |
-| `configs/` | Adapter, generation, loop, omni, tokenizer, order profile, gates | Model loading or training settings |
-| `datasets/` | Personas, identities, modes, preference & training data | Fine-tuning or persona work |
-| `docs/` | Notes, handoffs, specs, drift | Understanding history |
-| `sources/` | Upstream / HF copies | Checking originals |
-| `model/` | Model-specific code & configs (`spark`, `qwen3_5`, `lfm`) | Loading / training that model |
-| `scripts/` | Helper scripts | Running checks |
+| What are you looking for? | Open this folder |
+| :--- | :--- |
+| **Chat templates you are using now** | `templates/active/` |
+| **Old / saved chat templates (by model)** | `templates/archive/` |
+| **Minimal "skinny" templates** | `templates/skinny/` |
+| **Model, LoRA, tokenizer, omni & loop configs** | `configs/` |
+| **Hindsight gateway, verifiers & eval results** | `hindsight/` |
+| **Spark / Spark2.5 / SparkX model code** | `model/spark/` |
+| **Qwen 3.5 / V17 memory engine & SGLang patches** | `model/qwen3_5/` |
+| **LFM3 / LFM3-RD model code** | `model/lfm/` |
+| **Lucet harness** | `model/lucet/` |
+| **Training & preference datasets** | `datasets/` |
+| **Design notes, specs & taxonomy** | `docs/` |
+| **Build & verification scripts** | `scripts/` |
+| **Upstream HuggingFace snapshots** | `sources/` |
+| **Original Hindsight model card** | `README.md` (at root) |
 
 ---
 
-## By model
+## 1. `templates/` — Chat Templates
 
-### Spark / Sharp-Spark / Hindsight
-- Templates: `templates/archive/spark/` + `templates/active/`
-- Configs: `configs/` + `model/spark/`
-- Code: `model/spark/` (`modeling_spark-2.py`, `portable_spark_adapter.py`, etc.) + active `spark_*.py` serving/training scripts in root
-- Serving docs: `SERVING.md`, `SECURITY.md`, `PROVENANCE.md`
-- Results: `CHAINED_WORKFLOW_RESULTS.json`, `V14_VS_1_1_COMPARISON.json`
+### `templates/active/` (Currently Used)
+| File | Model | Info / Description |
+| :--- | :--- | :--- |
+| `spark_bot-system-high-effort_chat_template.jinja` | Spark | Active bot/system template with high reasoning effort |
+| `spark_bot-system-low-effort_chat_template.jinja` | Spark | Active bot/system template with low reasoning effort |
+| `qwen3-5_vision-xml-tools_chat_template.jinja` | Qwen 3.5 | Vision + XML tool-calling chat template |
 
-### Qwen family
-- Templates: `templates/archive/qwen/` + `templates/active/`
-- Configs: `model/qwen3_5/` + `configs/` (`config-7.json`) + `configuration_qwen_dense_v17.py` (root)
+### `templates/archive/` (By Model Family)
+Folders: `deepseek/`, `gemma/`, `glm/`, `llama/`, `misc/`, `mistral/`, `qwen/`, `spark/`
 
-### LFM / LFM3
-- Code: `model/lfm/` (`configuration_lfm3*.py`, `modeling_lfm3*.py`, `lfm3_conv.py`)
-- Configs: `configs/` (`config.json`, `config-6.json`)
-
-### Davidau / Hellfire / Protium / Turbo
-- Templates: mostly in `templates/archive/` and `sources/hf/`
-- Big one still in root: `Hellfire-agi.jinja`
-
-### System instructions (DAU)
-- `sources/hf/more/`
+Renamed in `templates/archive/qwen/`:
+| File | Model | Info / Description |
+| :--- | :--- | :--- |
+| `qwen3-5_tools-thinking_chat_template.jinja` | Qwen 3.5 | Tools + thinking mode template (old `chat_template-8.jinja`) |
+| `qwen_chatml-variant-2_chat_template.jinja` | Qwen | ChatML variant 2 (old `chat_template-2.jinja`) |
+| `qwen_direct-nothink_chat_template.jinja` | Qwen | Direct mode, thinking disabled (old `chat_template_direct.jinja`) |
+| `qwen_visible-thinking_chat_template.jinja` | Qwen | Visible `<think>` blocks enabled (old `chat_template_visible.jinja`) |
 
 ---
 
-## What was cleaned
+## 2. `configs/` — All JSON Configs
 
-- Exact byte-for-byte duplicates removed from root.
-- Working templates moved into `templates/active/` and Qwen variants into `templates/archive/qwen/`.
-- Configs (`config*.json`, `adapter_config*.json`, `generation_config*.json`, `loop_config*.json`, `omni_config*.json`, `order_profile.json`, `completion_gates.json`, `special_tokens_map.json`, `tokenizer_config.json`) moved into `configs/`.
-- LFM3 files moved into `model/lfm/`.
-- Extra Spark files (`modeling_spark-2.py`, `portable_spark_adapter.py`) moved into `model/spark/`.
-- Preference dataset (`preference_dataset_filthy_v2.jsonl`) moved into `datasets/`.
-- MAP added so you always know where to look.
+Every file follows `(model)_(variant)_(what_it_is).json`.
 
-**Left in root on purpose:**
-- Active Spark serving / training scripts (`spark_*.py`, `sparkx_*.py`, `hindsight_*.py`, `engine.py`, etc.)
-- Very large unique files (`Hellfire-agi.jinja`, `chat_template-4/5/6.jinja`, `modeling_qwen_dense_v17.py`, `hindsight_verifiers.py`)
-- Files needing a manual diff check before moving (`chat_template.jinja`, `tokenizer_config-2.json`, colliding `configuration_spark.py` / `modeling_spark.py`)
+| File | Model | What it is | Description |
+| :--- | :--- | :--- | :--- |
+| `hindsight_xgrammar-property-order_order_profile.json` | Hindsight | Order profile | XGrammar property-order profile |
+| `lfm3_rd-24L-bf16_model_config.json` | LFM3-RD | Model config | 24-layer LFM3-RD config (bfloat16) |
+| `lfm3_standard-24L-bf16_model_config.json` | LFM3 | Model config | 24-layer standard LFM3 config (bfloat16) |
+| `lfm3_temp01-topk50_generation_config.json` | LFM3 | Generation config | `temperature=0.1`, `top_k=50` |
+| `lucet-4b-omega_7senses_omni_config.json` | Lucet 4B Omega | Omni config | 7-senses multimodal omni configuration |
+| `qwen3-5_v17-dense-memory_model_config.json` | Qwen 3.5 | Model config | V17 dense episodic memory model config |
+| `spark-omni_siglip-whisper_omni_config.json` | Spark Omni | Omni config | SigLIP + Whisper multimodal omni config |
+| `spark-x2-6-4b_loop-mhc-r24-v02_loop_config.json` | Spark X2.6 4B | Loop config | Loop mHC r24 v02 configuration |
+| `spark-x2-6-4b_r128-rslora-hindsight11_adapter_config.json` | Spark X2.6 4B | Adapter config | r128 rsLoRA adapter (Hindsight 1.1) |
+| `spark-x2-6-4b_r32-lora-v14_adapter_config.json` | Spark X2.6 4B | Adapter config | r32 LoRA adapter (V14) |
+| `spark-x2-6-4b_recursive72-mhc-v2_loop_config.json` | Spark X2.6 4B | Loop config | Recursive72 mHC v2 loop config & metrics |
+| `spark2-5_bf16-tf457_model_config.json` | Spark 2.5 | Model config | bfloat16, transformers 4.57 |
+| `spark2-5_bf16-tf522_model_config.json` | Spark 2.5 | Model config | bfloat16, transformers 5.22 |
+| `spark2-5_fp16-tf457_model_config.json` | Spark 2.5 | Model config | float16, transformers 4.57 |
+| `spark2-5_fp16-tf516_model_config.json` | Spark 2.5 | Model config | float16, transformers 5.16 |
+| `spark2-5_temp06-topk50_generation_config.json` | Spark 2.5 | Generation config | `temperature=0.6`, `top_k=50` |
+| `spark2-5_temp10-topp095_generation_config.json` | Spark 2.5 | Generation config | `temperature=1.0`, `top_p=0.95` |
+| `spark_bos-eos-pad-unk_special_tokens_map.json` | Spark | Special tokens map | BOS / EOS / PAD / UNK token mapping |
+| `spark_tokenizers-backend-131k_tokenizer_config.json` | Spark | Tokenizer config | 131k context tokenizer backend config |
+| `sparkx_release-gates-7of7_completion_gates.json` | SparkX | Completion gates | 7-of-7 release completion gates |
 
 ---
 
-## Quick start
+## 3. `hindsight/` — Gateway, Verifiers & Eval Results
 
-1. Chat template → `templates/archive/` or `templates/active/`
-2. Config / adapter → `configs/`
-3. Model code → `model/spark/`, `model/qwen3_5/`, or `model/lfm/`
-4. Persona / data → `datasets/`
-5. Run Hindsight Spark → `SERVING.md` + long `README.md`
-6. Lost? → this `MAP.md`
+| File | What it is |
+| :--- | :--- |
+| `hindsight_writer_gateway.py` | Production writer gateway, critic retry seam & durable review ledger |
+| `run_native_consumer_db_probes.py` | 9 end-to-end PostgreSQL & fault-injection probes |
+| `retain_guard.py` | Source-bound actor/date review & non-destructive repair proposals |
+| `native_postcheck.py` | Post-generation deterministic checks |
+| `ordered_grammar.py` | XGrammar property-order enforcement |
+| `schema_contract.py` | JSON schema contract validation |
+| `qualification_activity.py` | Qualification activity tracking |
+| `reasoning_traces.py` | Role-gated `<think>` reasoning trace helpers |
+| `check_release_load.py` | Release load verification script |
+| `CHAINED_WORKFLOW_RESULTS.json` | 30-scenario 8-stage chained workflow benchmark results |
+| `PROVENANCE.md` | Model & data provenance notes |
+| `SECURITY.md` | Security & durability boundaries |
+| `SERVING.md` | Serving & deployment instructions |
+| `requirements-tested.txt` | Tested Python package versions |
 
-One folder. One purpose. Done.
+---
+
+## 4. `model/` — Architecture Code & Patches
+
+| Folder | Contents |
+| :--- | :--- |
+| `model/spark/` | `configuration_spark.py`, `configuration_spark-root.py`, `modeling_spark.py`, `modeling_spark-2.py`, `modeling_spark-root.py`, `portable_spark_adapter.py`, `spark_batch_cache.py`, `spark_batch_generation.py`, `llama.cpp-ced.patch`, `model.safetensors.index.json`, plus Spark `config.json` / `generation_config.json` / `tokenizer_config.json` / `special_tokens_map.json` |
+| `model/qwen3_5/` | V17 episodic memory engine (`engine.py`, `hooks.py`, `host.py`, `host_memory.py`, `control.py`, `demo.py`, `parts.py`, `pooled_recall.py`, `profile.py`, `sleep.py`, `merge_kernels.py`, `safety_guards.py`, `backbones.py`, `configuration_qwen_dense_v17.py`, `SOURCE.json`), SGLang patches (`sglang_core_hooks.patch`, `sglang_v16_to_v17.patch`), and Qwen3.5/3.6 configs |
+| `model/lfm/` | `configuration_lfm3.py`, `configuration_lfm3_rd.py`, `lfm3_conv.py`, `modeling_lfm3.py`, `modeling_lfm3_rd.py` |
+| `model/lucet/` | `lucet_harness.py` |
+
+---
+
+## 5. `datasets/`, `docs/`, `scripts/`, `sources/`
+
+| Folder | Contents |
+| :--- | :--- |
+| `datasets/` | `preference_dataset_filthy_v2.jsonl`, `constructs_personas/`, `identities_themes/`, `modes_pathways/`, `README.md` |
+| `docs/` | `DRIFT_NOTES.md`, `HANDOFF.md`, `ORBIT_LAYER.txt`, `SKINNY.md`, `SPARK_OMNI_MASTER_PLAN_v1.3.md`, `sharp-spark-specs.txt`, `taxonomy.json`, `taxonomy_skinny.json`, `notes/` |
+| `scripts/` | `build_omni_template.py`, `extract_taxonomy.py`, `make_synth.py`, `probe_frames.py`, `verify_skinny.py`, `verify_template.py` |
+| `sources/` | `hf/` upstream HuggingFace snapshot files |
+
+---
+
+## 6. Still at Root `/` (Intentionally Kept or Oversized)
+
+Standard root files kept at `/`:
+- `MAP.md` (this guide), `README.md` (original Hindsight model card), `LICENSE`, `LICENSE.hindsight`, `NOTICE`, `NOTICE-2`
+
+Large / unmoved files still at `/` (too large for GitHub MCP single-commit streaming, left safely untouched so nothing breaks):
+- **Large templates:** `Hellfire-agi.jinja` (243 KB), `chat_template.jinja` (13 KB), `chat_template-4.jinja` (252 KB), `chat_template-5.jinja` (252 KB), `chat_template-6.jinja` (365 KB)
+- **Large Hindsight files:** `hindsight_verifiers.py` (319 KB), `V14_VS_1_1_COMPARISON.json` (91 KB), `spark_prod_server.py` (57 KB)
+- **Large Qwen V17 files:** `modeling_qwen_dense_v17.py` (412 KB), `memory.py` (108 KB), `step_merge.py` (16 KB)
+- **Large Spark / SparkX files:** `spark_bf16_runtime.py`, `spark_cached_norm.py`, `spark_capacity_cache.py`, `spark_ced.py`, `sparkx_*.py` (9 files), `train_spark_dlsa.py`, `train_spark_mhc.py`, `training_manifest.json` (93 KB)
+- **Tokenizer config:** `tokenizer_config-2.json` (6 KB)
